@@ -254,7 +254,7 @@ func (s *execWs) Do(ctx context.Context, op *operations.Operation) error {
 	logger.Debug("Waiting for exec websockets to connect")
 	select {
 	case <-s.requiredConnectedCtx.Done():
-	case <-time.After(time.Second * 5):
+	case <-time.After(time.Second * 300):
 		return errors.New("Timed out waiting for websockets to connect")
 	}
 
